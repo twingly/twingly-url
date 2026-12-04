@@ -72,10 +72,7 @@ module Twingly
         # URLs that can't be normalized should not be valid
         try_addressable_normalize(addressable_uri)
 
-        host = addressable_uri.host
-        public_suffix_domain = get_public_suffix_domain(addressable_uri.host)
-
-        new(addressable_uri, public_suffix_domain)
+        new(addressable_uri)
       rescue *ERRORS_TO_EXTEND => error
         error.extend(Twingly::URL::Error)
         raise
@@ -120,12 +117,6 @@ module Twingly
         label.match?(LETTERS_DIGITS_HYPHEN)
       end
 
-      def get_public_suffix_domain(host)
-        public_suffix_domain = PublicSuffix.parse(host, list: CUSTOM_PSL, default_rule: nil)
-        raise Twingly::URL::Error::ParseError if public_suffix_domain.nil?
-        raise Twingly::URL::Error::ParseError if public_suffix_domain.sld.nil?
-        public_suffix_domain
-      end
 
       private :new
       private :internal_parse
@@ -134,12 +125,11 @@ module Twingly
       private :try_addressable_normalize
       private :valid_hostname?
       private :valid_label?
-      private :get_public_suffix_domain
     end
 
-    def initialize(addressable_uri, public_suffix_domain)
+    def initialize(addressable_uri)
       @addressable_uri      = addressable_uri
-      @public_suffix_domain = public_suffix_domain
+      @public_suffix_domain = get_public_suffix_domain(addressable_uri.host)
     end
 
     def scheme
@@ -193,8 +183,8 @@ module Twingly
       normalized_url.host   = normalized_host
       normalized_url.path   = normalized_path
 
-      public_suffix_domain = self.class.send(:get_public_suffix_domain, normalized_url.host)
-      self.class.send(:new, normalized_url, public_suffix_domain)
+
+      self.class.send(:new, normalized_url)
     end
 
     def normalized_scheme
@@ -262,6 +252,12 @@ module Twingly
 
     attr_reader :addressable_uri, :public_suffix_domain
 
+    def get_public_suffix_domain(host)
+      public_suffix_domain = PublicSuffix.parse(host, list: CUSTOM_PSL, default_rule: nil)
+      raise Twingly::URL::Error::ParseError if public_suffix_domain.nil?
+      raise Twingly::URL::Error::ParseError if public_suffix_domain.sld.nil?
+      public_suffix_domain
+    end
     def normalize_blogspot(host, domain)
       if domain.sld.downcase == "blogspot"
         host.sub(STARTS_WITH_WWW, "").sub(/#{domain.tld}\z/i, "com")

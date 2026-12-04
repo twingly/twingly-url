@@ -57,14 +57,12 @@ module Twingly
 
         # This is a bit ugly, remove when Twingly::URL is updated to
         # to handle this.
-        public_suffix_domain = get_public_suffix_domain(normalized_url.host)
-        self.class.send(:new, normalized_url, public_suffix_domain)
+        self.class.send(:new, normalized_url)
       end
 
       def addressable_normalized
         addressable_normalized_url = normalize_addressable_url
-        public_suffix_domain = get_public_suffix_domain(addressable_normalized_url.host)
-        self.class.send(:new, addressable_normalized_url, public_suffix_domain)
+        self.class.send(:new, addressable_normalized_url)
       end
 
       def callable_url
