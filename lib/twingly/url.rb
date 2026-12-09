@@ -117,7 +117,6 @@ module Twingly
         label.match?(LETTERS_DIGITS_HYPHEN)
       end
 
-
       private :new
       private :internal_parse
       private :clean_input
