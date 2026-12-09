@@ -1,5 +1,13 @@
 # Changelog
 
+## [v7.2.1](https://github.com/twingly/twingly-url/tree/v7.2.1) (2026-12-09)
+
+[Full Changelog](https://github.com/twingly/twingly-url/compare/v7.2.0...v7.2.1)
+
+**Merged pull requests:**
+
+- Don't redo the parsing when normalizing the url. [\#163](https://github.com/twingly/twingly-url/pull/163) ([bjornkellner](https://github.com/bjornkellner))
+
 ## [v7.2.0](https://github.com/twingly/twingly-url/tree/v7.2.0) (2026-10-13)
 
 [Full Changelog](https://github.com/twingly/twingly-url/compare/v7.1.1...v7.2.0)
