@@ -183,7 +183,6 @@ module Twingly
       normalized_url.host   = normalized_host
       normalized_url.path   = normalized_path
 
-
       self.class.send(:new, normalized_url)
     end
 
@@ -258,6 +257,7 @@ module Twingly
       raise Twingly::URL::Error::ParseError if public_suffix_domain.sld.nil?
       public_suffix_domain
     end
+
     def normalize_blogspot(host, domain)
       if domain.sld.downcase == "blogspot"
         host.sub(STARTS_WITH_WWW, "").sub(/#{domain.tld}\z/i, "com")
