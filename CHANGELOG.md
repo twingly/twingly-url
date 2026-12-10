@@ -1,5 +1,13 @@
 # Changelog
 
+## [v7.2.2](https://github.com/twingly/twingly-url/tree/v7.2.2) (2026-12-10)
+
+[Full Changelog](https://github.com/twingly/twingly-url/compare/v7.2.1...v7.2.2)
+
+**Merged pull requests:**
+
+- Keep the urlhash stable when Addressable changes how it reads `+` in query names [\#174](https://github.com/twingly/twingly-url/pull/174) ([dentarg](https://github.com/dentarg))
+
 ## [v7.2.1](https://github.com/twingly/twingly-url/tree/v7.2.1) (2026-12-09)
 
 [Full Changelog](https://github.com/twingly/twingly-url/compare/v7.2.0...v7.2.1)
